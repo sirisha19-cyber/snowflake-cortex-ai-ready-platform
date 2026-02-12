@@ -1,0 +1,24 @@
+-- NOTE: Cortex function names may differ by account/region.
+-- This file shows the pattern, not guaranteed to run without Cortex enabled.
+
+-- Summarize ticket body
+INSERT INTO AI_TICKET_SUMMARY (TICKET_ID, ACCOUNT_ID, SUMMARY, CLASSIFICATION, LOAD_TS)
+SELECT
+  TICKET_ID,
+  ACCOUNT_ID,
+  /* Example placeholder: SNOWFLAKE.CORTEX.SUMMARIZE(BODY) */
+  'SUMMARY_PLACEHOLDER' AS SUMMARY,
+  /* Example placeholder: SNOWFLAKE.CORTEX.CLASSIFY(BODY, 'risk') */
+  'CLASSIFICATION_PLACEHOLDER' AS CLASSIFICATION,
+  CURRENT_TIMESTAMP()
+FROM STG_TICKETS;
+
+-- Generate embeddings
+INSERT INTO AI_TICKET_EMBEDDING (TICKET_ID, ACCOUNT_ID, EMBEDDING, LOAD_TS)
+SELECT
+  TICKET_ID,
+  ACCOUNT_ID,
+  /* Example placeholder: SNOWFLAKE.CORTEX.EMBED_TEXT(BODY) */
+  ARRAY_CONSTRUCT(0.1, 0.2, 0.3) AS EMBEDDING,
+  CURRENT_TIMESTAMP()
+FROM STG_TICKETS;
